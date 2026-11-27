@@ -370,21 +370,9 @@ function References({ artist }: Props) {
     <section id="references" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
       <div
         className={`mx-auto grid max-w-7xl gap-10 ${
-          refs.image ? 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-16' : ''
+          refs.image ? 'lg:grid-cols-[1.2fr_0.8fr] lg:gap-16' : ''
         }`}
       >
-        {refs.image && (
-          <div className="relative hidden aspect-[4/5] self-start overflow-hidden rounded-sm lg:block">
-            <Image
-              src={refs.image.src}
-              alt={refs.image.alt}
-              fill
-              sizes="35vw"
-              className="object-cover"
-              style={{ objectPosition: refs.image.position ?? 'center' }}
-            />
-          </div>
-        )}
         <div>
           <Eyebrow>{refs.eyebrow}</Eyebrow>
           <Title>
@@ -423,6 +411,18 @@ function References({ artist }: Props) {
             ))}
           </div>
         </div>
+        {refs.image && (
+          <div className="relative hidden aspect-[4/5] self-start overflow-hidden rounded-sm lg:block">
+            <Image
+              src={refs.image.src}
+              alt={refs.image.alt}
+              fill
+              sizes="35vw"
+              className="object-cover"
+              style={{ objectPosition: refs.image.position ?? 'center' }}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
