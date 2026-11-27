@@ -368,12 +368,13 @@ function About({ artist }: Props) {
 
 function References({ artist }: Props) {
   const refs = artist.poster.references;
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   if (!refs || refs.groups.length === 0) return null;
 
   return (
-    <section id="references" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+    <section id="references" className="scroll-mt-20 border-t border-white/10 px-4 py-12 md:px-6 md:py-24">
       <div
-        className={`mx-auto grid max-w-7xl gap-10 ${
+        className={`mx-auto grid max-w-7xl gap-8 md:gap-10 ${
           refs.image ? 'lg:grid-cols-[1.2fr_0.8fr] lg:gap-16' : ''
         }`}
       >
@@ -386,33 +387,60 @@ function References({ artist }: Props) {
               </span>
             ))}
           </Title>
-          {refs.intro && <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">{refs.intro}</p>}
+          {refs.intro && (
+            <p className="mt-5 max-w-2xl text-sm leading-6 text-white/65 md:mt-6 md:text-base md:leading-7">
+              {refs.intro}
+            </p>
+          )}
 
-          <div className="mt-10 space-y-10">
-            {refs.groups.map((group) => (
-              <div key={group.title}>
-                <h3 className="text-[11px] font-semibold tracking-[0.3em] text-[#a78bfa] uppercase">{group.title}</h3>
-                {group.display === 'featured' ? (
-                  <ul className="mt-4 divide-y divide-white/15 border-y border-white/15">
-                    {group.items.map((item) => (
-                      <li key={item.name} className="py-4">
-                        <p className={`${display} text-3xl leading-none font-bold uppercase md:text-4xl`}>{item.name}</p>
-                        {item.note && <p className="mt-2 text-sm text-white/60">{item.note}</p>}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
-                    {group.items.map((item) => (
-                      <li key={item.name} className="border-t border-white/15 py-3">
-                        <p className="text-base font-semibold text-white">{item.name}</p>
-                        {item.note && <p className="mt-0.5 text-xs text-white/55">{item.note}</p>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
+          <div className="mt-8 space-y-3 md:mt-10 md:space-y-10">
+            {refs.groups.map((group) => {
+              const collapsible = group.display === 'list';
+              const open = !collapsible || openGroups[group.title] === true;
+
+              return (
+                <div key={group.title}>
+                  {collapsible ? (
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenGroups((prev) => ({ ...prev, [group.title]: !open }))}
+                      className="flex w-full items-center justify-between border-t border-white/15 py-3 text-left md:pointer-events-none md:border-t-0 md:py-0"
+                    >
+                      <h3 className="!font-[family-name:var(--poster-font-body)] text-[11px] font-semibold tracking-[0.3em] text-[#a78bfa] uppercase">
+                        {group.title}
+                        <span className="ml-2 text-white/40 md:hidden">({group.items.length})</span>
+                      </h3>
+                      <span aria-hidden="true" className="text-lg leading-none text-white/60 md:hidden">
+                        {open ? '−' : '+'}
+                      </span>
+                    </button>
+                  ) : (
+                    <h3 className="!font-[family-name:var(--poster-font-body)] text-[11px] font-semibold tracking-[0.3em] text-[#a78bfa] uppercase">{group.title}</h3>
+                  )}
+
+                  {group.display === 'featured' ? (
+                    <ul className="mt-3 divide-y divide-white/15 border-y border-white/15 md:mt-4">
+                      {group.items.map((item) => (
+                        <li key={item.name} className="py-3 md:py-4">
+                          <p className={`${display} text-2xl leading-none font-bold uppercase md:text-4xl`}>{item.name}</p>
+                          {item.note && <p className="mt-1.5 text-xs text-white/60 md:mt-2 md:text-sm">{item.note}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className={`mt-1 grid gap-x-8 sm:grid-cols-2 md:mt-4 ${open ? '' : 'hidden md:grid'}`}>
+                      {group.items.map((item) => (
+                        <li key={item.name} className="border-t border-white/15 py-2.5 md:py-3">
+                          <p className="text-sm font-semibold text-white md:text-base">{item.name}</p>
+                          {item.note && <p className="mt-0.5 text-xs text-white/55">{item.note}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
         {refs.image && (
@@ -456,7 +484,7 @@ function Youtube({ artist }: Props) {
             </a>
           )}
         </div>
-        <div className={`mt-10 grid gap-5 ${videos.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-4xl'}`}>
+        <div className={`mt-10 grid gap-5 ${videos.length > 2 ? 'md:grid-cols-2 lg:grid-cols-3' : videos.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-4xl'}`}>
           {videos.map((video) => (
             <article key={video.embedId} className="overflow-hidden rounded-sm border border-white/10 bg-white/[0.03]">
               <div className="relative aspect-video">

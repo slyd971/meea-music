@@ -164,9 +164,9 @@ export const meeaArtist: Artist = {
     },
     references: {
       eyebrow: 'Scènes & collaborations',
-      title: 'Sur scène,\nà la radio, à la télé.',
+      title: 'Sur scène,\nà la radio, en club.',
       intro:
-        'Première partie de Joe Dwèt Filé, scène ouverte, et des titres relayés par des radios et une télévision, des Antilles à l’Europe et à La Réunion.',
+        'Première partie de Joe Dwèt Filé, scène ouverte, et des titres relayés par des radios, une télévision et des DJ en clubs, des Antilles à l’Europe.',
       image: {
         src: '/meea/joe-dwet-file-2026.jpg',
         alt: 'Affiche du concert de Joe Dwèt Filé au Vélodrome de Baie-Mahault, première partie MEEA',
@@ -197,17 +197,27 @@ export const meeaArtist: Artist = {
           ],
         },
         {
-          title: 'Radios · Cramé & Attitude',
+          title: 'Radios & TV · Antilles',
           display: 'list',
           items: [
             { name: 'MFM (Madras FM)', note: 'Guadeloupe · Cramé et Attitude' },
             { name: 'RBR', note: 'Martinique · Attitude' },
+            { name: 'MY TV Caraïbes', note: 'Passage télé, à revoir sur YouTube' },
           ],
         },
         {
-          title: 'Télévision',
+          title: 'Clubs · Sé Vikini feat. Lucky',
           display: 'list',
-          items: [{ name: 'MY TV Caraïbes', note: 'Passage télé, à revoir sur YouTube' }],
+          items: [
+            { name: 'Majectif Café Oz Rooftop', note: 'Paris · DJ AC' },
+            { name: 'Club Tout le Monde en Parle', note: 'Paris · DJ Slyd' },
+            { name: 'Live Club', note: 'Rennes · DJ Hustler' },
+            { name: 'Downtown Factory', note: 'Toulouse · DJ Drozo' },
+            { name: 'Nova Club', note: 'Orléans · Esteban Lovax' },
+            { name: 'L’Alegra', note: 'Châlons-en-Champagne · DJ Xav' },
+            { name: 'D! Club', note: 'Lausanne, Suisse · DJ Vidy' },
+            { name: 'Mad Club', note: 'Lausanne, Suisse · DJ Herzo' },
+          ],
         },
       ],
     },
@@ -251,6 +261,12 @@ export const meeaArtist: Artist = {
       title: 'Cramé (clip officiel)',
       note: 'Le clip officiel de Cramé, de MEEA.',
       embedId: 'gaC24Uh0eSM',
+      cover: '/meea/black-1.jpg',
+    },
+    {
+      title: 'Attitude (clip officiel)',
+      note: 'Le clip officiel d’Attitude, de MEEA.',
+      embedId: 'bcVXvZvPodw',
       cover: '/meea/black-1.jpg',
     },
   ],
