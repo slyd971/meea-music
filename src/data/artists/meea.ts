@@ -43,9 +43,9 @@ export const meeaArtist: Artist = {
       caption: 'Plage',
     },
     {
-      src: '/meea/openstage-1.jpg',
-      alt: 'MEEA au micro lors de l’Open Stage Go',
-      caption: 'Open Stage Go',
+      src: '/meea/pink-2.jpg',
+      alt: 'MEEA de dos en robe rose, regard par-dessus l’épaule',
+      caption: 'Regard',
     },
     {
       src: '/meea/la.jpg',
@@ -53,9 +53,9 @@ export const meeaArtist: Artist = {
       caption: 'Los Angeles',
     },
     {
-      src: '/meea/pink-2.jpg',
-      alt: 'MEEA de dos en robe rose, regard par-dessus l’épaule',
-      caption: 'Regard',
+      src: '/meea/openstage-1.jpg',
+      alt: 'MEEA au micro lors de l’Open Stage Go',
+      caption: 'Open Stage Go',
     },
     {
       src: '/meea/black-2.jpg',
