@@ -461,6 +461,7 @@ function References({ artist }: Props) {
 }
 
 function Youtube({ artist }: Props) {
+  const [slide, setSlide] = useState(0);
   const videos = artist.videos.filter((video) => video.embedId);
   const channel = artist.socials.find((social) => social.platform === 'YouTube');
   if (videos.length === 0) return null;
@@ -484,9 +485,26 @@ function Youtube({ artist }: Props) {
             </a>
           )}
         </div>
-        <div className={`mt-10 grid gap-5 ${videos.length > 2 ? 'md:grid-cols-2 lg:grid-cols-3' : videos.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-4xl'}`}>
+        <div
+          onScroll={(event) => {
+            const el = event.currentTarget;
+            setSlide(Math.round((el.scrollLeft / (el.scrollWidth - el.clientWidth || 1)) * (videos.length - 1)));
+          }}
+          className={`mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:mt-10 md:grid md:gap-5 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden ${
+            videos.length > 2
+              ? 'md:grid-cols-2 lg:grid-cols-3'
+              : videos.length > 1
+                ? 'md:grid-cols-2'
+                : 'mx-auto max-w-4xl'
+          }`}
+        >
           {videos.map((video) => (
-            <article key={video.embedId} className="overflow-hidden rounded-sm border border-white/10 bg-white/[0.03]">
+            <article
+              key={video.embedId}
+              className={`snap-center overflow-hidden rounded-sm border border-white/10 bg-white/[0.03] ${
+                videos.length > 1 ? 'w-[86%] shrink-0 md:w-auto' : 'w-full'
+              }`}
+            >
               <div className="relative aspect-video">
                 <iframe
                   className="absolute inset-0 h-full w-full"
@@ -504,6 +522,16 @@ function Youtube({ artist }: Props) {
             </article>
           ))}
         </div>
+        {videos.length > 1 && (
+          <div className="mt-4 flex justify-center gap-2 md:hidden" aria-hidden="true">
+            {videos.map((video, index) => (
+              <span
+                key={video.embedId}
+                className={`h-1.5 rounded-full transition-all ${index === slide ? 'w-6 bg-[#7c3aed]' : 'w-1.5 bg-white/30'}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -512,10 +540,13 @@ function Youtube({ artist }: Props) {
 function GalleryGrid({
   artist,
   limit,
+  mobileLimit,
   onOpen,
 }: {
   artist: Artist;
   limit?: number;
+  /** Nombre de photos affichées sur mobile (les suivantes sont masquées en dessous de md). */
+  mobileLimit?: number;
   onOpen: (index: number) => void;
 }) {
   const images = limit ? artist.gallery.slice(0, limit) : artist.gallery;
@@ -527,7 +558,9 @@ function GalleryGrid({
           key={image.src}
           type="button"
           onClick={() => onOpen(index)}
-          className="relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-sm bg-white/[0.04]"
+          className={`relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-sm bg-white/[0.04] ${
+            mobileLimit !== undefined && index >= mobileLimit ? 'hidden md:block' : 'block'
+          }`}
         >
           <Image
             src={image.src}
@@ -588,19 +621,19 @@ function Gallery({ artist }: Props) {
   return (
     <section id="gallery" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Eyebrow>Galerie</Eyebrow>
-            <Title>Univers visuel</Title>
-          </div>
+        <div>
+          <Eyebrow>Galerie</Eyebrow>
+          <Title>Univers visuel</Title>
+        </div>
+        <GalleryGrid artist={artist} limit={6} mobileLimit={4} onOpen={setOpen} />
+        <div className="mt-8 flex justify-center">
           <Link
             href="/gallery"
-            className="self-start rounded-md border border-white/20 px-6 py-3 text-[11px] font-semibold tracking-[0.22em] uppercase transition hover:bg-white hover:text-[#0a0a0a] md:self-auto"
+            className="rounded-md border border-white/20 px-8 py-3.5 text-[11px] font-semibold tracking-[0.22em] uppercase transition hover:bg-white hover:text-[#0a0a0a]"
           >
             Voir toute la galerie
           </Link>
         </div>
-        <GalleryGrid artist={artist} limit={6} onOpen={setOpen} />
       </div>
       <Lightbox artist={artist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
     </section>
