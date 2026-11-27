@@ -2,8 +2,8 @@ import type { Artist } from '@/types/artist';
 
 export const meeaArtist: Artist = {
   slug: 'meea',
-  domain: 'meea.presskit.fr',
-  vercelSubdomain: 'meea-presskit.vercel.app',
+  domain: 'meea-music.presskit.fr',
+  vercelSubdomain: 'meea-music.vercel.app',
   name: 'MEEA',
   stageName: 'MEEA',
   tagline: 'Entre modernité et racines.',
