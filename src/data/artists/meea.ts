@@ -33,11 +33,6 @@ export const meeaArtist: Artist = {
       caption: 'Rivière',
     },
     {
-      src: '/meea/attitude-horse.jpg',
-      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
-      caption: 'Attitude',
-    },
-    {
       src: '/meea/pink-1.jpg',
       alt: 'MEEA en robe rose, portrait',
       caption: 'Rose',
@@ -66,6 +61,11 @@ export const meeaArtist: Artist = {
       src: '/meea/cover-attitude.jpg',
       alt: 'MEEA en noir et blanc, mains dans les cheveux',
       caption: 'Cover Attitude',
+    },
+    {
+      src: '/meea/attitude-horse.jpg',
+      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
+      caption: 'Attitude',
     },
     {
       src: '/meea/openstage-1.jpg',
