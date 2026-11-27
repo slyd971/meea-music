@@ -69,18 +69,28 @@ export type ArtistDomainConfig = {
   vercelSubdomain: string;
 };
 
-export type ArtistReference = {
+export type ArtistReferenceItem = {
   name: string;
-  place?: string;
-  /** DJ ou animateur partenaire. */
-  host?: string;
-  detail?: string;
-  /** Titre(s) diffusé(s). */
-  track?: string;
+  note?: string;
+};
+
+export type ArtistReferenceGroup = {
+  title: string;
+  /** « featured » : lignes en grand (scènes clés) ; « list » : liste compacte sur deux colonnes. */
+  display: 'featured' | 'list';
+  items: ArtistReferenceItem[];
+};
+
+export type ArtistReferences = {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  image?: ArtistMediaAsset & { position?: string };
+  groups: ArtistReferenceGroup[];
 };
 
 export type ArtistPosterConfig = {
-  references?: { eyebrow: string; title: string; intro?: string; items: ArtistReference[] };
+  references?: ArtistReferences;
   /** Sous-titre du hero, sous le nom de scène. */
   accent: string;
   /** Fond clair uni du hero (hex). */

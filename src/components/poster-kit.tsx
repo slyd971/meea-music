@@ -19,7 +19,7 @@ const dark = '#0a0a0a';
 const navItems = [
   { label: 'Écouter', href: '#listen' },
   { label: 'À propos', href: '#about' },
-  { label: 'Références', href: '#references' },
+  { label: 'Scènes', href: '#references' },
   { label: 'YouTube', href: '#youtube' },
   { label: 'Galerie', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
@@ -364,32 +364,65 @@ function About({ artist }: Props) {
 
 function References({ artist }: Props) {
   const refs = artist.poster.references;
-  if (!refs || refs.items.length === 0) return null;
+  if (!refs || refs.groups.length === 0) return null;
 
   return (
     <section id="references" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <Eyebrow>{refs.eyebrow}</Eyebrow>
-        <Title>{refs.title}</Title>
-        {refs.intro && <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">{refs.intro}</p>}
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {refs.items.map((item) => (
-            <li key={item.name} className="flex flex-col rounded-sm border border-white/10 bg-white/[0.03] p-6">
-              <h3 className={`${display} text-3xl leading-none font-bold uppercase`}>{item.name}</h3>
-              {item.place && (
-                <p className="mt-2 text-[11px] font-semibold tracking-[0.26em] text-[#a78bfa] uppercase">{item.place}</p>
-              )}
-              {item.host && <p className="mt-4 text-sm text-white/85">Avec {item.host}</p>}
-              {item.detail && <p className="mt-2 text-sm leading-6 text-white/60">{item.detail}</p>}
-              {item.track && (
-                <p className="mt-auto pt-5 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
-                  <span className="text-white/45">Titre diffusé · </span>
-                  {item.track}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
+      <div
+        className={`mx-auto grid max-w-7xl gap-10 ${
+          refs.image ? 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-16' : ''
+        }`}
+      >
+        {refs.image && (
+          <div className="relative hidden aspect-[4/5] self-start overflow-hidden rounded-sm lg:block">
+            <Image
+              src={refs.image.src}
+              alt={refs.image.alt}
+              fill
+              sizes="35vw"
+              className="object-cover"
+              style={{ objectPosition: refs.image.position ?? 'center' }}
+            />
+          </div>
+        )}
+        <div>
+          <Eyebrow>{refs.eyebrow}</Eyebrow>
+          <Title>
+            {refs.title.split('\n').map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </Title>
+          {refs.intro && <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">{refs.intro}</p>}
+
+          <div className="mt-10 space-y-10">
+            {refs.groups.map((group) => (
+              <div key={group.title}>
+                <h3 className="text-[11px] font-semibold tracking-[0.3em] text-[#a78bfa] uppercase">{group.title}</h3>
+                {group.display === 'featured' ? (
+                  <ul className="mt-4 divide-y divide-white/15 border-y border-white/15">
+                    {group.items.map((item) => (
+                      <li key={item.name} className="py-4">
+                        <p className={`${display} text-3xl leading-none font-bold uppercase md:text-4xl`}>{item.name}</p>
+                        {item.note && <p className="mt-2 text-sm text-white/60">{item.note}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+                    {group.items.map((item) => (
+                      <li key={item.name} className="border-t border-white/15 py-3">
+                        <p className="text-base font-semibold text-white">{item.name}</p>
+                        {item.note && <p className="mt-0.5 text-xs text-white/55">{item.note}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
