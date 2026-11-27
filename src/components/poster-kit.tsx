@@ -27,7 +27,7 @@ const navItems = [
 function Shell({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div
-      className={`${posterDisplay.variable} ${posterBody.variable} relative min-h-screen overflow-x-hidden font-[family-name:var(--poster-font-body)] ${
+      className={`${posterDisplay.variable} ${posterBody.variable} poster-grain relative min-h-screen overflow-x-hidden font-[family-name:var(--poster-font-body)] ${
         light ? 'bg-[#e6e6e8] text-[#0a0a0a]' : 'bg-[#0a0a0a] text-white'
       }`}
     >
