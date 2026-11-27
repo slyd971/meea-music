@@ -137,7 +137,7 @@ export const meeaArtist: Artist = {
     },
   ],
   poster: {
-    accent: 'Pop, R&B & Caraïbes',
+    accent: 'Pop, R&B, Zouk & Caraïbes',
     backdrop: '#e6e6e8',
     heroImage: {
       src: '/meea/black-1.jpg',
@@ -269,7 +269,7 @@ export const meeaArtist: Artist = {
     ogImage: '/meea/og-image.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: 'MEEA — Pop, R&B & Caraïbes — Press kit officiel',
+    ogImageAlt: 'MEEA — Pop, R&B, Zouk & Caraïbes — Press kit officiel',
     pages: {
       gallery: {
         title: 'MEEA | Galerie photos',
