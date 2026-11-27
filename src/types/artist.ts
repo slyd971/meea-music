@@ -69,7 +69,18 @@ export type ArtistDomainConfig = {
   vercelSubdomain: string;
 };
 
+export type ArtistReference = {
+  name: string;
+  place?: string;
+  /** DJ ou animateur partenaire. */
+  host?: string;
+  detail?: string;
+  /** Titre(s) diffusé(s). */
+  track?: string;
+};
+
 export type ArtistPosterConfig = {
+  references?: { eyebrow: string; title: string; intro?: string; items: ArtistReference[] };
   /** Sous-titre du hero, sous le nom de scène. */
   accent: string;
   /** Fond clair uni du hero (hex). */

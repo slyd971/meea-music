@@ -162,6 +162,69 @@ export const meeaArtist: Artist = {
       alt: 'MEEA en noir et blanc, mains dans les cheveux',
       position: 'center 30%',
     },
+    references: {
+      eyebrow: 'Références',
+      title: 'Collaborations radio & TV.',
+      intro:
+        'Sé Vikini, Cramé et Attitude sont relayés par des radios et une télévision, des Antilles à l’Europe et à La Réunion, avec des DJ et animateurs partenaires.',
+      items: [
+        {
+          name: 'Kif Radio',
+          place: 'Belgique',
+          host: 'DJ Lax',
+          detail: 'Diffusion le vendredi soir · Bruxelles 97.8 FM, Charleroi 105.2 FM, Namur 107.1 FM',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'RBS FM',
+          place: 'Strasbourg',
+          host: 'Stan Smith',
+          detail: 'Mise en rotation : 3 diffusions par jour pendant 2 semaines',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'Radio C Lab 88.4 FM',
+          place: 'Rennes',
+          host: 'DJ Heatfool',
+          detail: 'Diffusion le samedi soir',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'Générations',
+          host: 'Dirty Swift',
+          detail: 'Diffusion le samedi soir',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'NRJ Antilles',
+          host: 'Greezy',
+          detail: 'Block Party, le mercredi de 18 h à 20 h (heure des Antilles)',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'Exo FM',
+          place: 'La Réunion',
+          host: 'DJ Luka',
+          detail: 'Diffusion le samedi soir, rediffusion le dimanche soir',
+          track: 'Sé Vikini feat. Lucky',
+        },
+        {
+          name: 'MFM (Madras FM)',
+          place: 'Guadeloupe',
+          track: 'Cramé et Attitude',
+        },
+        {
+          name: 'RBR',
+          place: 'Martinique',
+          track: 'Attitude',
+        },
+        {
+          name: 'MY TV Caraïbes',
+          place: 'Caraïbes',
+          detail: 'Passage télé, à revoir sur YouTube',
+        },
+      ],
+    },
     listenTitle: 'Écouter MEEA.',
     contactImage: {
       src: '/meea/attitude-horse.jpg',
@@ -196,6 +259,12 @@ export const meeaArtist: Artist = {
       title: 'Sé Vikini feat. Lucky',
       note: "Sé Vikini, le titre de MEEA en featuring avec Lucky.",
       embedId: 'zOcstgjYAcg',
+      cover: '/meea/black-1.jpg',
+    },
+    {
+      title: 'Cramé (clip officiel)',
+      note: 'Le clip officiel de Cramé, de MEEA.',
+      embedId: 'gaC24Uh0eSM',
       cover: '/meea/black-1.jpg',
     },
   ],

@@ -19,6 +19,7 @@ const dark = '#0a0a0a';
 const navItems = [
   { label: 'Écouter', href: '#listen' },
   { label: 'À propos', href: '#about' },
+  { label: 'Références', href: '#references' },
   { label: 'YouTube', href: '#youtube' },
   { label: 'Galerie', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
@@ -361,6 +362,39 @@ function About({ artist }: Props) {
   );
 }
 
+function References({ artist }: Props) {
+  const refs = artist.poster.references;
+  if (!refs || refs.items.length === 0) return null;
+
+  return (
+    <section id="references" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Eyebrow>{refs.eyebrow}</Eyebrow>
+        <Title>{refs.title}</Title>
+        {refs.intro && <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">{refs.intro}</p>}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {refs.items.map((item) => (
+            <li key={item.name} className="flex flex-col rounded-sm border border-white/10 bg-white/[0.03] p-6">
+              <h3 className={`${display} text-3xl leading-none font-bold uppercase`}>{item.name}</h3>
+              {item.place && (
+                <p className="mt-2 text-[11px] font-semibold tracking-[0.26em] text-[#a78bfa] uppercase">{item.place}</p>
+              )}
+              {item.host && <p className="mt-4 text-sm text-white/85">Avec {item.host}</p>}
+              {item.detail && <p className="mt-2 text-sm leading-6 text-white/60">{item.detail}</p>}
+              {item.track && (
+                <p className="mt-auto pt-5 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
+                  <span className="text-white/45">Titre diffusé · </span>
+                  {item.track}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Youtube({ artist }: Props) {
   const videos = artist.videos.filter((video) => video.embedId);
   const channel = artist.socials.find((social) => social.platform === 'YouTube');
@@ -632,6 +666,7 @@ export function PosterHomePage({ artist }: Props) {
       <main>
         <Listen artist={artist} />
         <About artist={artist} />
+        <References artist={artist} />
         <Youtube artist={artist} />
         <Gallery artist={artist} />
         <Contact artist={artist} />
