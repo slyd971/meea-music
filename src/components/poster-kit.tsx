@@ -259,7 +259,7 @@ function Listen({ artist }: Props) {
           <Eyebrow>Écouter</Eyebrow>
           <Title>{artist.poster.listenTitle}</Title>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/65">{artist.description}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 hidden flex-wrap gap-3 md:flex">
             {artist.streamingLinks.map((link) => (
               <a
                 key={link.platform}
@@ -276,7 +276,7 @@ function Listen({ artist }: Props) {
         {active?.embedUrl && (
           <div>
             {players.length > 1 && (
-              <div className="mb-3 flex gap-2" role="tablist" aria-label="Plateformes">
+              <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))] gap-2 md:flex" role="tablist" aria-label="Plateformes">
                 {players.map((link) => (
                   <button
                     key={link.platform}
@@ -284,7 +284,7 @@ function Listen({ artist }: Props) {
                     role="tab"
                     aria-selected={link.platform === active.platform}
                     onClick={() => setActivePlatform(link.platform)}
-                    className={`rounded-md px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase transition ${
+                    className={`rounded-md px-2 py-2.5 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition md:px-5 md:text-[11px] md:tracking-[0.2em] ${
                       link.platform === active.platform
                         ? 'bg-[#7c3aed] text-white'
                         : 'border border-white/20 text-white/80 hover:bg-white/10'
@@ -308,8 +308,22 @@ function Listen({ artist }: Props) {
               />
             </div>
             {otherLinks.length > 0 && (
-              <p className="mt-3 text-xs text-white/40">
-                Aussi sur {otherLinks.map((link) => link.platform).join(', ')}.
+              <p className="mt-3 text-xs text-white/55">
+                Aussi sur{' '}
+                {otherLinks.map((link, index) => (
+                  <span key={link.platform}>
+                    {index > 0 && ', '}
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/30 underline-offset-4 transition hover:text-white"
+                    >
+                      {link.platform}
+                    </a>
+                  </span>
+                ))}
+                .
               </p>
             )}
           </div>
