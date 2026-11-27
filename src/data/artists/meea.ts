@@ -10,7 +10,7 @@ export const meeaArtist: Artist = {
   city: 'Guadeloupe',
   country: 'France',
   category: 'Singer',
-  genre: 'Pop R&B Caribbean',
+  genre: 'Pop R&B Zouk Caribbean',
   description:
     "Artiste guadeloupéenne, MEEA mélange pop, R&B, sonorités urbaines et influences caribéennes. Une musique sincère, authentique et universelle, qui touche autant le cœur que le corps.",
   shortBio:
@@ -156,7 +156,7 @@ export const meeaArtist: Artist = {
       "Ses chansons racontent des histoires vraies : l'amour, la liberté, l'indépendance, les émotions et les défis d'une femme qui avance, qui se relève et qui croit en ses rêves.",
       "Entre modernité et racines, MEEA crée une musique sincère, authentique et universelle, qui touche autant le cœur que le corps, et qui fait rayonner la Guadeloupe bien au-delà des îles.",
     ],
-    aboutTags: ['Pop', 'R&B', 'Urbain', 'Caribéen'],
+    aboutTags: ['Pop', 'R&B', 'Zouk', 'Urbain', 'Caribéen'],
     aboutImage: {
       src: '/meea/cover-attitude.jpg',
       alt: 'MEEA en noir et blanc, mains dans les cheveux',
