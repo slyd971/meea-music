@@ -558,29 +558,67 @@ function Contact({ artist }: Props) {
   );
 }
 
-function Footer({ artist }: Props) {
+function Footer({ artist, prefix = false }: Props & { prefix?: boolean }) {
+  const href = (h: string) => (prefix ? `/${h}` : h);
+
   return (
-    <footer className="border-t border-white/10 px-4 py-10 md:px-6">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <div className={`${display} text-3xl font-bold tracking-[0.12em] uppercase`}>{artist.stageName}</div>
-          <div className="mt-1 text-xs tracking-[0.2em] text-white/50 uppercase">{artist.category} • {artist.genre}</div>
+    <footer className="border-t border-white/10 px-4 py-12 md:px-6">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div>
+            <Link href="/" className={`${display} text-3xl font-bold tracking-[0.12em] uppercase`}>
+              {artist.stageName}
+            </Link>
+            <p className="mt-2 text-xs tracking-[0.2em] text-white/60 uppercase">
+              {artist.category} • {artist.genre}
+            </p>
+          </div>
+
+          <nav aria-label="Navigation du pied de page">
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-medium tracking-[0.22em] text-white/70 uppercase">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a href={href(item.href)} className="transition hover:text-white">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <ul className="flex flex-wrap gap-3" aria-label="Réseaux et plateformes">
+            {artist.socials.map((social) => (
+              <li key={social.platform}>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${artist.stageName} sur ${social.platform}`}
+                  title={social.platform}
+                  className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 transition hover:bg-white hover:text-[#0a0a0a]"
+                >
+                  <PlatformIcon name={social.platform} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex gap-3">
-          {artist.socials.map((social) => (
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {artist.stageName}. Tous droits réservés.
+          </p>
+          <p>
             <a
-              key={social.platform}
-              href={social.url}
+              href="https://www.presskit.fr/artiste"
               target="_blank"
-              rel="noreferrer"
-              aria-label={social.platform}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 transition hover:bg-white hover:text-[#0a0a0a]"
+              rel="noopener"
+              className="underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
             >
-              <PlatformIcon name={social.platform} />
+              Presskit Artiste by Presskit for You
             </a>
-          ))}
+          </p>
         </div>
-        <p className="text-xs text-white/40">© 2026 · Tous droits réservés</p>
       </div>
     </footer>
   );
@@ -616,7 +654,7 @@ export function PosterGalleryPage({ artist }: Props) {
           <GalleryGrid artist={artist} onOpen={setOpen} />
         </div>
       </main>
-      <Footer artist={artist} />
+      <Footer artist={artist} prefix />
       <Lightbox artist={artist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
     </Shell>
   );
@@ -629,7 +667,7 @@ export function PosterListenPage({ artist }: Props) {
       <main className="pt-[69px]">
         <Listen artist={artist} />
       </main>
-      <Footer artist={artist} />
+      <Footer artist={artist} prefix />
     </Shell>
   );
 }
