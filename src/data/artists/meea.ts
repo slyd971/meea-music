@@ -38,14 +38,19 @@ export const meeaArtist: Artist = {
       caption: 'Rose',
     },
     {
-      src: '/meea/black-2.jpg',
-      alt: 'MEEA en pied, robe noire longue',
-      caption: 'Noir',
-    },
-    {
       src: '/meea/attitude-shell.jpg',
       alt: 'MEEA au bord de l’eau près d’un cheval, shooting Attitude',
       caption: 'Plage',
+    },
+    {
+      src: '/meea/openstage-1.jpg',
+      alt: 'MEEA au micro lors de l’Open Stage Go',
+      caption: 'Open Stage Go',
+    },
+    {
+      src: '/meea/la.jpg',
+      alt: 'MEEA allongée en maillot blanc et rouge',
+      caption: 'Los Angeles',
     },
     {
       src: '/meea/pink-2.jpg',
@@ -53,9 +58,14 @@ export const meeaArtist: Artist = {
       caption: 'Regard',
     },
     {
-      src: '/meea/la.jpg',
-      alt: 'MEEA allongée en maillot blanc et rouge',
-      caption: 'Los Angeles',
+      src: '/meea/black-2.jpg',
+      alt: 'MEEA en pied, robe noire longue',
+      caption: 'Noir',
+    },
+    {
+      src: '/meea/openstage-2.jpg',
+      alt: 'MEEA en tenue verte lors de l’Open Stage Go',
+      caption: 'Live',
     },
     {
       src: '/meea/cover-attitude.jpg',
@@ -66,16 +76,6 @@ export const meeaArtist: Artist = {
       src: '/meea/attitude-horse.jpg',
       alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
       caption: 'Attitude',
-    },
-    {
-      src: '/meea/openstage-1.jpg',
-      alt: 'MEEA au micro lors de l’Open Stage Go',
-      caption: 'Open Stage Go',
-    },
-    {
-      src: '/meea/openstage-2.jpg',
-      alt: 'MEEA en tenue verte lors de l’Open Stage Go',
-      caption: 'Live',
     },
   ],
   socials: [
