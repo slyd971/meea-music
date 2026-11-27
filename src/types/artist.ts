@@ -10,7 +10,7 @@ export type ArtistGalleryImage = ArtistMediaAsset & {
 };
 
 export type ArtistSocialLink = {
-  platform: 'Instagram' | 'TikTok' | 'YouTube' | 'Spotify' | 'LinkedIn';
+  platform: 'Instagram' | 'TikTok' | 'YouTube' | 'Spotify' | 'Apple Music' | 'SoundCloud' | 'LinkedIn';
   handle: string;
   url: string;
 };
@@ -20,6 +20,8 @@ export type ArtistStreamingLink = {
   url: string;
   label: string;
   embedUrl?: string;
+  /** Hauteur du lecteur intégré, en px (352 par défaut). */
+  embedHeight?: number;
 };
 
 export type ArtistContactPoint = {

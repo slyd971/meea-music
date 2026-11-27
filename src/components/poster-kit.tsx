@@ -79,6 +79,20 @@ function PlatformIcon({ name }: { name: string }) {
           <path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" />
         </svg>
       );
+    case 'Apple Music':
+      return (
+        <svg {...common}>
+          <path d="M9 17.5V6.5l9-2v11" />
+          <circle cx="7" cy="17.5" r="2.2" fill="currentColor" />
+          <circle cx="16" cy="15.5" r="2.2" fill="currentColor" />
+        </svg>
+      );
+    case 'SoundCloud':
+      return (
+        <svg {...common}>
+          <path d="M3 14v3M6 12v5M9 10v7M12 8.5V17h6.2a3.3 3.3 0 0 0 .4-6.6A5.2 5.2 0 0 0 12 8.5z" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>
@@ -282,7 +296,7 @@ function Listen({ artist }: Props) {
                 title={active.label}
                 src={active.embedUrl}
                 width="100%"
-                height="352"
+                height={active.embedHeight ?? 352}
                 loading="lazy"
                 allow="encrypted-media; clipboard-write; fullscreen"
                 className="block"

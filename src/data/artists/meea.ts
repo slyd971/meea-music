@@ -94,6 +94,21 @@ export const meeaArtist: Artist = {
       handle: '@meeafwi',
       url: 'https://youtube.com/@meeafwi',
     },
+    {
+      platform: 'Spotify',
+      handle: 'MEEA',
+      url: 'https://open.spotify.com/artist/6tw7Urx7eyueqzGwhXGCR2',
+    },
+    {
+      platform: 'Apple Music',
+      handle: 'MEEA',
+      url: 'https://music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+    },
+    {
+      platform: 'SoundCloud',
+      handle: 'MEEA',
+      url: 'https://on.soundcloud.com/J4bv9e4UxmrUoNUJdU',
+    },
   ],
   streamingLinks: [
     {
@@ -101,6 +116,18 @@ export const meeaArtist: Artist = {
       label: 'MEEA sur Spotify',
       url: 'https://open.spotify.com/artist/6tw7Urx7eyueqzGwhXGCR2',
       embedUrl: 'https://open.spotify.com/embed/artist/6tw7Urx7eyueqzGwhXGCR2?utm_source=generator&theme=0',
+    },
+    {
+      platform: 'Apple Music',
+      label: 'MEEA sur Apple Music',
+      url: 'https://music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+      embedUrl: 'https://embed.music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+      embedHeight: 175,
+    },
+    {
+      platform: 'SoundCloud',
+      label: 'MEEA sur SoundCloud',
+      url: 'https://on.soundcloud.com/J4bv9e4UxmrUoNUJdU',
     },
     {
       platform: 'Deezer',
