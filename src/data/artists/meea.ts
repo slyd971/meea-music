@@ -269,7 +269,7 @@ export const meeaArtist: Artist = {
     ogImage: '/meea/og-image.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: 'MEEA — Press Kit — Pop, R&B & Caraïbes',
+    ogImageAlt: 'MEEA — Pop, R&B & Caraïbes — Press kit officiel',
     pages: {
       gallery: {
         title: 'MEEA | Galerie photos',
