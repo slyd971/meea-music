@@ -200,7 +200,7 @@ function Hero({ artist }: Props) {
         <div className="mt-7 flex flex-wrap gap-3">
           <a
             href="#contact"
-            className="rounded-md bg-[#0a0a0a] px-7 py-3 text-[11px] font-semibold tracking-[0.22em] text-white uppercase transition hover:bg-black/80"
+            className="rounded-md bg-[#7c3aed] px-7 py-3 text-[11px] font-semibold tracking-[0.22em] text-white uppercase transition hover:bg-[#8f4dff]"
           >
             Booker
           </a>
