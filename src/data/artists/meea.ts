@@ -1,0 +1,204 @@
+import type { Artist } from '@/types/artist';
+
+export const meeaArtist: Artist = {
+  slug: 'meea',
+  domain: 'meea.presskit.fr',
+  vercelSubdomain: 'meea-presskit.vercel.app',
+  name: 'MEEA',
+  stageName: 'MEEA',
+  tagline: 'Entre modernité et racines.',
+  city: 'Guadeloupe',
+  country: 'France',
+  category: 'Singer',
+  genre: 'Pop R&B Caribbean',
+  description:
+    "Artiste guadeloupéenne, MEEA mélange pop, R&B, sonorités urbaines et influences caribéennes. Une musique sincère, authentique et universelle, qui touche autant le cœur que le corps.",
+  shortBio:
+    "MEEA est une artiste guadeloupéenne dont la musique reflète la richesse des Caraïbes : pop, R&B, sonorités urbaines et influences caribéennes.",
+  longBio:
+    "MEEA est une artiste guadeloupéenne dont la musique reflète la richesse des Caraïbes. À travers un univers qui mélange pop, R&B, sonorités urbaines et influences caribéennes, elle exprime sa sensibilité, sa force et sa vision du monde. Ses chansons racontent des histoires vraies : l'amour, la liberté, l'indépendance, les émotions et les défis d'une femme qui avance, qui se relève et qui croit en ses rêves. Entre modernité et racines, MEEA crée une musique sincère, authentique et universelle, qui touche autant le cœur que le corps, et qui fait rayonner la Guadeloupe bien au-delà des îles.",
+  heroImage: {
+    src: '/meea/attitude-shell.jpg',
+    alt: 'MEEA au bord de l’eau près d’un cheval blanc, shooting Attitude',
+  },
+  gallery: [
+    {
+      src: '/meea/black-1.jpg',
+      alt: 'MEEA accroupie en robe noire sur fond blanc',
+      caption: 'Studio',
+    },
+    {
+      src: '/meea/river.jpg',
+      alt: 'MEEA en robe violette dans une rivière, au milieu des bambous',
+      caption: 'Rivière',
+    },
+    {
+      src: '/meea/attitude-horse.jpg',
+      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
+      caption: 'Attitude',
+    },
+    {
+      src: '/meea/pink-1.jpg',
+      alt: 'MEEA en robe rose, portrait',
+      caption: 'Rose',
+    },
+    {
+      src: '/meea/black-2.jpg',
+      alt: 'MEEA en pied, robe noire longue',
+      caption: 'Noir',
+    },
+    {
+      src: '/meea/attitude-shell.jpg',
+      alt: 'MEEA au bord de l’eau près d’un cheval, shooting Attitude',
+      caption: 'Plage',
+    },
+    {
+      src: '/meea/pink-2.jpg',
+      alt: 'MEEA de dos en robe rose, regard par-dessus l’épaule',
+      caption: 'Regard',
+    },
+    {
+      src: '/meea/la.jpg',
+      alt: 'MEEA allongée en maillot blanc et rouge',
+      caption: 'Los Angeles',
+    },
+    {
+      src: '/meea/cover-attitude.jpg',
+      alt: 'MEEA en noir et blanc, mains dans les cheveux',
+      caption: 'Cover Attitude',
+    },
+    {
+      src: '/meea/openstage-1.jpg',
+      alt: 'MEEA au micro lors de l’Open Stage Go',
+      caption: 'Open Stage Go',
+    },
+    {
+      src: '/meea/openstage-2.jpg',
+      alt: 'MEEA en tenue verte lors de l’Open Stage Go',
+      caption: 'Live',
+    },
+  ],
+  socials: [
+    {
+      platform: 'Instagram',
+      handle: '@meea.fwi',
+      url: 'https://www.instagram.com/meea.fwi',
+    },
+    {
+      platform: 'TikTok',
+      handle: '@meeafwi',
+      url: 'https://www.tiktok.com/@meeafwi',
+    },
+    {
+      platform: 'YouTube',
+      handle: '@meeafwi',
+      url: 'https://youtube.com/@meeafwi',
+    },
+  ],
+  streamingLinks: [
+    {
+      platform: 'Spotify',
+      label: 'MEEA sur Spotify',
+      url: 'https://open.spotify.com/artist/6tw7Urx7eyueqzGwhXGCR2',
+      embedUrl: 'https://open.spotify.com/embed/artist/6tw7Urx7eyueqzGwhXGCR2?utm_source=generator&theme=0',
+    },
+    {
+      platform: 'Deezer',
+      label: 'MEEA sur Deezer',
+      url: 'https://www.deezer.com/fr/artist/363367502',
+      embedUrl: 'https://widget.deezer.com/widget/dark/artist/363367502/top_tracks',
+    },
+  ],
+  poster: {
+    accent: 'Pop, R&B & Caraïbes',
+    backdrop: '#e6e6e8',
+    heroImage: {
+      src: '/meea/black-1.jpg',
+      alt: 'MEEA accroupie en robe noire sur fond blanc',
+      position: 'center 18%',
+    },
+    stats: [
+      { value: '12.12', label: '1re partie Joe Dwèt Filé' },
+      { value: '3', label: 'Titres : Sé Vikini, Attitude, Cramé' },
+      { value: '2026', label: 'Open Stage Go & Vélodrome de Baie-Mahault' },
+    ],
+    aboutQuote:
+      'Une musique sincère, authentique et universelle, qui touche autant le cœur que le corps.',
+    aboutParagraphs: [
+      "MEEA est une artiste guadeloupéenne dont la musique reflète la richesse des Caraïbes. À travers un univers qui mélange pop, R&B, sonorités urbaines et influences caribéennes, elle exprime sa sensibilité, sa force et sa vision du monde.",
+      "Ses chansons racontent des histoires vraies : l'amour, la liberté, l'indépendance, les émotions et les défis d'une femme qui avance, qui se relève et qui croit en ses rêves.",
+      "Entre modernité et racines, MEEA crée une musique sincère, authentique et universelle, qui touche autant le cœur que le corps, et qui fait rayonner la Guadeloupe bien au-delà des îles.",
+    ],
+    aboutTags: ['Pop', 'R&B', 'Urbain', 'Caribéen'],
+    aboutImage: {
+      src: '/meea/cover-attitude.jpg',
+      alt: 'MEEA en noir et blanc, mains dans les cheveux',
+      position: 'center 30%',
+    },
+    listenTitle: 'Écouter MEEA.',
+    contactImage: {
+      src: '/meea/attitude-horse.jpg',
+      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
+      position: 'center 40%',
+    },
+    bookingPhone: '+590 690 16 34 35',
+  },
+  bookingEmail: 'booking.meea@gmail.com',
+  managementContact: null,
+  pressContact: null,
+  highlights: [
+    {
+      label: 'Première partie',
+      value: '12.12',
+      detail: 'Joe Dwèt Filé, Vélodrome de Baie-Mahault, décembre 2026.',
+    },
+    {
+      label: 'Titres',
+      value: '3',
+      detail: 'Sé Vikini (feat. Lucky), Attitude et Cramé.',
+    },
+    {
+      label: 'Scène',
+      value: '2026',
+      detail: 'Open Stage Go en novembre, puis première partie en décembre.',
+    },
+  ],
+  pressQuotes: [],
+  videos: [
+    {
+      title: 'Sé Vikini feat. Lucky',
+      note: "Sé Vikini, le titre de MEEA en featuring avec Lucky.",
+      embedId: 'zOcstgjYAcg',
+      cover: '/meea/black-1.jpg',
+    },
+  ],
+  seo: {
+    title: 'MEEA — Press Kit Officiel | Pop, R&B & Caraïbes',
+    description:
+      "Press kit officiel de MEEA, artiste guadeloupéenne : bio, galerie photos, vidéo, liens streaming et contact booking. Sé Vikini, Attitude, Cramé.",
+    keywords: [
+      'MEEA',
+      'Meea Guadeloupe',
+      'artiste guadeloupéenne',
+      'Sé Vikini',
+      'press kit artiste',
+      'booking artiste Guadeloupe',
+    ],
+    ogImage: '/meea/og-image.jpg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: 'MEEA — Press Kit — Pop, R&B & Caraïbes',
+    pages: {
+      gallery: {
+        title: 'MEEA | Galerie photos',
+        description:
+          'Galerie officielle de MEEA : portraits, shootings et photos de scène disponibles pour la presse.',
+      },
+      listen: {
+        title: 'MEEA | Écouter — Spotify & Deezer',
+        description:
+          'Retrouvez la musique de MEEA sur Spotify, Deezer et les plateformes de streaming.',
+      },
+    },
+  },
+};

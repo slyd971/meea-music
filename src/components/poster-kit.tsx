@@ -1,0 +1,621 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { posterBody, posterDisplay } from '@/lib/poster-fonts';
+import type { Artist, ArtistPosterConfig } from '@/types/artist';
+
+/**
+ * Présentation « poster » : les codes visuels des press kits DJ (hero clair, titre
+ * condensé, boutons noirs, sections sombres à plat) sur la structure du template singer.
+ */
+
+type Props = { artist: Artist & { poster: ArtistPosterConfig } };
+
+const display = '!font-[family-name:var(--poster-font-display)]';
+const dark = '#0a0a0a';
+
+const navItems = [
+  { label: 'Écouter', href: '#listen' },
+  { label: 'À propos', href: '#about' },
+  { label: 'YouTube', href: '#youtube' },
+  { label: 'Galerie', href: '#gallery' },
+  { label: 'Contact', href: '#contact' },
+];
+
+function Shell({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <div
+      className={`${posterDisplay.variable} ${posterBody.variable} relative min-h-screen overflow-x-hidden font-[family-name:var(--poster-font-body)] ${
+        light ? 'bg-[#e6e6e8] text-[#0a0a0a]' : 'bg-[#0a0a0a] text-white'
+      }`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#a78bfa] md:text-xs">
+      {children}
+    </p>
+  );
+}
+
+function Title({ children }: { children: React.ReactNode }) {
+  return (
+    <h2
+      className={`${display} mt-3 text-5xl leading-[0.95] font-bold uppercase tracking-tight md:text-7xl`}
+    >
+      {children}
+    </h2>
+  );
+}
+
+function PlatformIcon({ name }: { name: string }) {
+  const common = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8 } as const;
+  switch (name) {
+    case 'Instagram':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    case 'TikTok':
+      return (
+        <svg {...common}>
+          <path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" />
+          <path d="M14 4c.4 2.3 2 3.8 4.5 4" />
+        </svg>
+      );
+    case 'YouTube':
+      return (
+        <svg {...common}>
+          <rect x="3" y="6" width="18" height="12" rx="3.5" />
+          <path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.4-.7 5-.4 7.2.8M8.6 15.4c1.8-.5 3.6-.3 5.2.6" />
+        </svg>
+      );
+  }
+}
+
+function Header({ artist, prefix = false }: { artist: Artist; prefix?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const href = (h: string) => (prefix ? `/${h}` : h);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0a0a0a]/95 backdrop-blur">
+      <div className="mx-auto flex h-[69px] max-w-7xl items-center justify-between px-4 md:px-6">
+        <Link href="/" className={`${display} text-3xl font-bold tracking-[0.12em] text-white uppercase`}>
+          {artist.stageName}
+        </Link>
+        <nav className="hidden items-center gap-7 lg:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={href(item.href)}
+              className="text-[11px] font-medium tracking-[0.24em] text-white/80 uppercase transition hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={href('#contact')}
+            className="rounded-md bg-[#7c3aed] px-6 py-2.5 text-[11px] font-semibold tracking-[0.22em] text-white uppercase transition hover:bg-[#8f4dff]"
+          >
+            Booker
+          </a>
+        </nav>
+        <button
+          type="button"
+          aria-label="Menu"
+          onClick={() => setOpen((v) => !v)}
+          className="flex h-10 w-10 items-center justify-center lg:hidden"
+        >
+          <span className="space-y-1.5">
+            <span className="block h-px w-5 bg-white" />
+            <span className="block h-px w-5 bg-white" />
+            <span className="block h-px w-5 bg-white" />
+          </span>
+        </button>
+      </div>
+      {open && (
+        <div className="grid grid-cols-2 gap-2 border-t border-white/10 bg-[#0a0a0a] p-3 lg:hidden">
+          {[...navItems, { label: 'Booker', href: '#contact' }].map((item) => (
+            <a
+              key={item.label}
+              href={href(item.href)}
+              onClick={() => setOpen(false)}
+              className="rounded-sm border border-white/10 px-3 py-3 text-[11px] font-medium tracking-[0.2em] text-white uppercase"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero({ artist }: Props) {
+  const { poster } = artist;
+  const listen = artist.streamingLinks[0];
+
+  return (
+    <section
+      className="relative flex min-h-[100svh] flex-col overflow-hidden"
+      style={{ backgroundColor: poster.backdrop, color: dark }}
+    >
+      <div className="absolute inset-x-0 top-[69px] h-[52svh] md:inset-y-0 md:top-0 md:left-[38%] md:h-auto">
+        <Image
+          src={poster.heroImage.src}
+          alt={poster.heroImage.alt}
+          fill
+          priority
+          sizes="(min-width: 768px) 62vw, 100vw"
+          className="object-cover md:translate-x-[8%]"
+          style={{
+            objectPosition: poster.heroImage.position ?? 'center',
+            maskImage: 'linear-gradient(to right, transparent 0%, #000 22%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 22%)',
+          }}
+        />
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-[calc(69px+52svh+1.5rem)] pb-10 md:justify-center md:px-6 md:pt-28 md:pb-10">
+        <h1
+          className={`${display} text-[4.6rem] leading-[0.9] font-bold tracking-tight uppercase sm:text-[7rem] md:text-[9.5rem] xl:text-[11rem]`}
+        >
+          {artist.stageName}
+          <span className="mt-3 block text-[0.34em] leading-[1.1] tracking-[0.02em]">
+            {poster.accent}
+          </span>
+        </h1>
+
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a
+            href="#contact"
+            className="rounded-md bg-[#0a0a0a] px-7 py-3 text-[11px] font-semibold tracking-[0.22em] text-white uppercase transition hover:bg-black/80"
+          >
+            Booker
+          </a>
+          <a
+            href="#listen"
+            className="rounded-md border border-black/25 px-7 py-3 text-[11px] font-semibold tracking-[0.22em] uppercase transition hover:bg-black/5"
+          >
+            {listen ? `Écouter` : 'Contact'}
+          </a>
+        </div>
+
+        <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3 md:max-w-[54%]">
+          {poster.stats.map((stat) => (
+            <div key={stat.label} className="rounded-sm bg-black/[0.04] px-4 py-4 text-center">
+              <div className={`${display} text-4xl leading-none font-bold`}>{stat.value}</div>
+              <div className="mt-2 text-[10px] leading-snug tracking-[0.14em] uppercase opacity-70">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-7 flex gap-3">
+          {artist.socials.map((social) => (
+            <a
+              key={social.platform}
+              href={social.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={social.platform}
+              className="flex h-10 w-10 items-center justify-center rounded-md bg-[#0a0a0a] text-white transition hover:bg-[#7c3aed]"
+            >
+              <PlatformIcon name={social.platform} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Listen({ artist }: Props) {
+  const players = artist.streamingLinks.filter((link) => link.embedUrl);
+  const [activePlatform, setActivePlatform] = useState(players[0]?.platform ?? null);
+  const active = players.find((link) => link.platform === activePlatform) ?? players[0];
+  const otherLinks = artist.streamingLinks.filter((link) => !link.embedUrl);
+
+  return (
+    <section id="listen" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+        <div>
+          <Eyebrow>Écouter</Eyebrow>
+          <Title>{artist.poster.listenTitle}</Title>
+          <p className="mt-6 max-w-xl text-base leading-7 text-white/65">{artist.description}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {artist.streamingLinks.map((link) => (
+              <a
+                key={link.platform}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border border-white/20 px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] text-white uppercase transition hover:bg-white hover:text-[#0a0a0a]"
+              >
+                {link.platform}
+              </a>
+            ))}
+          </div>
+        </div>
+        {active?.embedUrl && (
+          <div>
+            {players.length > 1 && (
+              <div className="mb-3 flex gap-2" role="tablist" aria-label="Plateformes">
+                {players.map((link) => (
+                  <button
+                    key={link.platform}
+                    type="button"
+                    role="tab"
+                    aria-selected={link.platform === active.platform}
+                    onClick={() => setActivePlatform(link.platform)}
+                    className={`rounded-md px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase transition ${
+                      link.platform === active.platform
+                        ? 'bg-[#7c3aed] text-white'
+                        : 'border border-white/20 text-white/80 hover:bg-white/10'
+                    }`}
+                  >
+                    {link.platform}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="overflow-hidden rounded-sm border border-white/10 bg-black/40">
+              <iframe
+                key={active.platform}
+                title={active.label}
+                src={active.embedUrl}
+                width="100%"
+                height="352"
+                loading="lazy"
+                allow="encrypted-media; clipboard-write; fullscreen"
+                className="block"
+              />
+            </div>
+            {otherLinks.length > 0 && (
+              <p className="mt-3 text-xs text-white/40">
+                Aussi sur {otherLinks.map((link) => link.platform).join(', ')}.
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function About({ artist }: Props) {
+  const { poster } = artist;
+
+  return (
+    <section id="about" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-sm">
+          <Image
+            src={poster.aboutImage.src}
+            alt={poster.aboutImage.alt}
+            fill
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: poster.aboutImage.position ?? 'center' }}
+          />
+        </div>
+        <div>
+          <Eyebrow>À propos</Eyebrow>
+          <Title>
+            Entre modernité
+            <br />
+            et racines.
+          </Title>
+          <p className="mt-6 border-l-2 border-[#7c3aed] pl-4 text-lg leading-7 text-white/90">
+            « {poster.aboutQuote} »
+          </p>
+          <div className="mt-6 space-y-4 text-base leading-7 text-white/65">
+            {poster.aboutParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-7 flex flex-wrap gap-2">
+            {poster.aboutTags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md border border-white/20 px-4 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Youtube({ artist }: Props) {
+  const videos = artist.videos.filter((video) => video.embedId);
+  const channel = artist.socials.find((social) => social.platform === 'YouTube');
+  if (videos.length === 0) return null;
+
+  return (
+    <section id="youtube" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>YouTube</Eyebrow>
+            <Title>{artist.stageName} sur YouTube.</Title>
+          </div>
+          {channel && (
+            <a
+              href={channel.url}
+              target="_blank"
+              rel="noreferrer"
+              className="self-start rounded-md border border-white/20 px-6 py-3 text-[11px] font-semibold tracking-[0.22em] uppercase transition hover:bg-white hover:text-[#0a0a0a] md:self-auto"
+            >
+              Chaîne YouTube
+            </a>
+          )}
+        </div>
+        <div className={`mt-10 grid gap-5 ${videos.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-4xl'}`}>
+          {videos.map((video) => (
+            <article key={video.embedId} className="overflow-hidden rounded-sm border border-white/10 bg-white/[0.03]">
+              <div className="relative aspect-video">
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${video.embedId}?rel=0`}
+                  title={video.title}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-5">
+                <h3 className={`${display} text-2xl font-bold uppercase`}>{video.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/60">{video.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GalleryGrid({
+  artist,
+  limit,
+  onOpen,
+}: {
+  artist: Artist;
+  limit?: number;
+  onOpen: (index: number) => void;
+}) {
+  const images = limit ? artist.gallery.slice(0, limit) : artist.gallery;
+
+  return (
+    <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      {images.map((image, index) => (
+        <button
+          key={image.src}
+          type="button"
+          onClick={() => onOpen(index)}
+          className="group relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-white/[0.04]"
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 768px) 33vw, 50vw"
+            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+          <span className="absolute inset-x-0 bottom-0 bg-black/55 px-3 py-2 text-left text-[10px] font-semibold tracking-[0.22em] uppercase opacity-0 transition group-hover:opacity-100">
+            {image.caption}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Lightbox({ artist, index, onClose, onChange }: { artist: Artist; index: number | null; onClose: () => void; onChange: (i: number) => void }) {
+  const count = artist.gallery.length;
+
+  useEffect(() => {
+    if (index === null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowRight') onChange((index + 1) % count);
+      if (event.key === 'ArrowLeft') onChange((index - 1 + count) % count);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [index, count, onClose, onChange]);
+
+  if (index === null) return null;
+  const image = artist.gallery[index];
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={onClose}>
+      <button type="button" onClick={onClose} className="absolute top-4 right-4 text-3xl text-white" aria-label="Fermer">×</button>
+      <button type="button" onClick={(e) => { e.stopPropagation(); onChange((index - 1 + count) % count); }} className="absolute left-3 text-4xl text-white md:left-8" aria-label="Précédente">‹</button>
+      <div className="relative h-[85svh] w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+        <Image src={image.src} alt={image.alt} fill sizes="90vw" className="object-contain" />
+      </div>
+      <button type="button" onClick={(e) => { e.stopPropagation(); onChange((index + 1) % count); }} className="absolute right-3 text-4xl text-white md:right-8" aria-label="Suivante">›</button>
+    </div>
+  );
+}
+
+function Gallery({ artist }: Props) {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <section id="gallery" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>Galerie</Eyebrow>
+            <Title>Univers visuel</Title>
+          </div>
+          <Link
+            href="/gallery"
+            className="self-start rounded-md border border-white/20 px-6 py-3 text-[11px] font-semibold tracking-[0.22em] uppercase transition hover:bg-white hover:text-[#0a0a0a] md:self-auto"
+          >
+            Voir toute la galerie
+          </Link>
+        </div>
+        <GalleryGrid artist={artist} limit={6} onOpen={setOpen} />
+      </div>
+      <Lightbox artist={artist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+    </section>
+  );
+}
+
+function Contact({ artist }: Props) {
+  const cards = [
+    { label: 'Email', value: artist.bookingEmail, href: `mailto:${artist.bookingEmail}` },
+    artist.poster.bookingPhone
+      ? {
+          label: 'WhatsApp',
+          value: 'Écrire sur WhatsApp',
+          href: `https://wa.me/${artist.poster.bookingPhone.replace(/\D/g, '')}`,
+        }
+      : null,
+    ...artist.socials.slice(0, 1).map((social) => ({ label: social.platform, value: social.handle, href: social.url })),
+  ].filter((card): card is { label: string; value: string; href: string } => card !== null);
+
+  return (
+    <section id="contact" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div
+        className={`mx-auto grid max-w-7xl gap-10 ${
+          artist.poster.contactImage ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16' : ''
+        }`}
+      >
+        <div>
+          <Eyebrow>Contact</Eyebrow>
+          <Title>Booking & contact.</Title>
+          <p className="mt-6 max-w-xl text-base leading-7 text-white/65">
+            Pour un concert, une première partie, un événement ou une demande média, contactez {artist.stageName}.
+          </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {cards.map((card) => (
+              <a
+                key={card.label}
+                href={card.href}
+                target={card.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className="rounded-sm border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#7c3aed]"
+              >
+                <div className="text-[11px] font-semibold tracking-[0.28em] text-[#a78bfa] uppercase">{card.label}</div>
+                <div className={`${display} mt-3 text-2xl font-bold break-words`}>{card.value}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+        {artist.poster.contactImage && (
+          <div className="relative aspect-square overflow-hidden rounded-sm">
+            <Image
+              src={artist.poster.contactImage.src}
+              alt={artist.poster.contactImage.alt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: artist.poster.contactImage.position ?? 'center' }}
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Footer({ artist }: Props) {
+  return (
+    <footer className="border-t border-white/10 px-4 py-10 md:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div className={`${display} text-3xl font-bold tracking-[0.12em] uppercase`}>{artist.stageName}</div>
+          <div className="mt-1 text-xs tracking-[0.2em] text-white/50 uppercase">{artist.category} • {artist.genre}</div>
+        </div>
+        <div className="flex gap-3">
+          {artist.socials.map((social) => (
+            <a
+              key={social.platform}
+              href={social.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={social.platform}
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 transition hover:bg-white hover:text-[#0a0a0a]"
+            >
+              <PlatformIcon name={social.platform} />
+            </a>
+          ))}
+        </div>
+        <p className="text-xs text-white/40">© 2026 · Tous droits réservés</p>
+      </div>
+    </footer>
+  );
+}
+
+export function PosterHomePage({ artist }: Props) {
+  return (
+    <Shell>
+      <Header artist={artist} />
+      <Hero artist={artist} />
+      <main>
+        <Listen artist={artist} />
+        <About artist={artist} />
+        <Youtube artist={artist} />
+        <Gallery artist={artist} />
+        <Contact artist={artist} />
+      </main>
+      <Footer artist={artist} />
+    </Shell>
+  );
+}
+
+export function PosterGalleryPage({ artist }: Props) {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <Shell>
+      <Header artist={artist} prefix />
+      <main className="px-4 pt-[calc(69px+3rem)] pb-16 md:px-6">
+        <div className="mx-auto max-w-7xl">
+          <Eyebrow>Galerie</Eyebrow>
+          <Title>{artist.stageName} en images.</Title>
+          <GalleryGrid artist={artist} onOpen={setOpen} />
+        </div>
+      </main>
+      <Footer artist={artist} />
+      <Lightbox artist={artist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+    </Shell>
+  );
+}
+
+export function PosterListenPage({ artist }: Props) {
+  return (
+    <Shell>
+      <Header artist={artist} prefix />
+      <main className="pt-[69px]">
+        <Listen artist={artist} />
+      </main>
+      <Footer artist={artist} />
+    </Shell>
+  );
+}
