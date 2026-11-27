@@ -151,7 +151,11 @@ function Header({ artist, prefix = false }: { artist: Artist; prefix?: boolean }
               key={item.label}
               href={href(item.href)}
               onClick={() => setOpen(false)}
-              className="rounded-sm border border-white/10 px-3 py-3 text-[11px] font-medium tracking-[0.2em] text-white uppercase"
+              className={`rounded-sm border px-3 py-3 text-[11px] tracking-[0.2em] text-white uppercase ${
+                item.label === 'Booker'
+                  ? 'col-span-2 border-[#7c3aed] bg-[#7c3aed] text-center font-semibold'
+                  : 'border-white/10 font-medium'
+              }`}
             >
               {item.label}
             </a>
