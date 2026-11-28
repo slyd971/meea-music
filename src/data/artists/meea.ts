@@ -188,6 +188,7 @@ export const meeaArtist: Artist = {
           title: 'Radios · Sé Vikini feat. Lucky',
           display: 'list',
           items: [
+            { name: 'Skyrock', note: 'DJ Cut Killer' },
             { name: 'Kif Radio', note: 'Belgique · DJ Lax' },
             { name: 'RBS FM', note: 'Strasbourg · Stan Smith' },
             { name: 'Radio C Lab 88.4 FM', note: 'Rennes · DJ Heatfool' },
@@ -209,8 +210,8 @@ export const meeaArtist: Artist = {
           title: 'Clubs · Sé Vikini feat. Lucky',
           display: 'list',
           items: [
-            { name: 'Majectif Café Oz Rooftop', note: 'Paris · DJ AC' },
-            { name: 'Club Tout le Monde en Parle', note: 'Paris · DJ Slyd' },
+            { name: 'Café Oz Rooftop', note: 'Paris · DJ AC Majestic' },
+            { name: 'Club Tout le Monde en Parle', note: "Paris · DJ Sly'D" },
             { name: 'Live Club', note: 'Rennes · DJ Hustler' },
             { name: 'Downtown Factory', note: 'Toulouse · DJ Drozo' },
             { name: 'Nova Club', note: 'Orléans · Esteban Lovax' },
