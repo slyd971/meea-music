@@ -284,7 +284,7 @@ function Listen({ artist }: Props) {
                     role="tab"
                     aria-selected={link.platform === active.platform}
                     onClick={() => setActivePlatform(link.platform)}
-                    className={`min-w-0 overflow-hidden rounded-md px-1 py-2.5 text-[9px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition min-[400px]:text-[10px] min-[400px]:tracking-[0.1em] md:px-5 md:text-[11px] md:tracking-[0.2em] ${
+                    className={`min-w-0 overflow-hidden rounded-md px-3 py-2.5 text-[9px] font-semibold tracking-[0.04em] whitespace-nowrap uppercase transition min-[400px]:text-[10px] min-[400px]:tracking-[0.1em] md:px-5 md:text-[11px] md:tracking-[0.2em] ${
                       link.platform === active.platform
                         ? 'bg-[#7c3aed] text-white'
                         : 'border border-white/20 text-white/80 hover:bg-white/10'
