@@ -276,7 +276,7 @@ function Listen({ artist }: Props) {
         {active?.embedUrl && (
           <div>
             {players.length > 1 && (
-              <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))] gap-2 md:flex" role="tablist" aria-label="Plateformes">
+              <div className="mb-3 grid grid-cols-3 gap-2 md:flex" role="tablist" aria-label="Plateformes">
                 {players.map((link) => (
                   <button
                     key={link.platform}
@@ -284,7 +284,7 @@ function Listen({ artist }: Props) {
                     role="tab"
                     aria-selected={link.platform === active.platform}
                     onClick={() => setActivePlatform(link.platform)}
-                    className={`rounded-md px-2 py-2.5 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition md:px-5 md:text-[11px] md:tracking-[0.2em] ${
+                    className={`min-w-0 overflow-hidden rounded-md px-1 py-2.5 text-[9px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition min-[400px]:text-[10px] min-[400px]:tracking-[0.1em] md:px-5 md:text-[11px] md:tracking-[0.2em] ${
                       link.platform === active.platform
                         ? 'bg-[#7c3aed] text-white'
                         : 'border border-white/20 text-white/80 hover:bg-white/10'
@@ -469,6 +469,46 @@ function References({ artist }: Props) {
             />
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+function LiveHighlight({ artist }: Props) {
+  const live = artist.poster.liveHighlight;
+  if (!live) return null;
+
+  return (
+    <section id="live" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Eyebrow>{live.eyebrow}</Eyebrow>
+        <Title>{live.title}</Title>
+        <p className="mt-4 text-sm font-semibold tracking-[0.18em] text-white/70 uppercase md:text-base">
+          {live.date}
+          {live.venue ? ` · ${live.venue}` : ''}
+        </p>
+        <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] items-stretch gap-3 md:mt-10 md:gap-6 lg:mx-auto lg:max-w-5xl">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10">
+            <Image
+              src={live.flyer.src}
+              alt={live.flyer.alt}
+              fill
+              sizes="(min-width: 1024px) 420px, 42vw"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-black">
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={live.videoSrc}
+              poster={live.videoPoster}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={`${live.title} — ${live.date}`}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -787,6 +827,7 @@ export function PosterHomePage({ artist }: Props) {
         <Listen artist={artist} />
         <About artist={artist} />
         <References artist={artist} />
+        <LiveHighlight artist={artist} />
         <Youtube artist={artist} />
         <Gallery artist={artist} />
         <Contact artist={artist} />
