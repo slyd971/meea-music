@@ -276,7 +276,7 @@ function Listen({ artist }: Props) {
         {active?.embedUrl && (
           <div>
             {players.length > 1 && (
-              <div className="mb-3 grid grid-cols-3 gap-2 md:flex" role="tablist" aria-label="Plateformes">
+              <div className="mb-3 grid grid-cols-[1fr_1.45fr_1fr] gap-2 md:flex" role="tablist" aria-label="Plateformes">
                 {players.map((link) => (
                   <button
                     key={link.platform}
@@ -284,7 +284,7 @@ function Listen({ artist }: Props) {
                     role="tab"
                     aria-selected={link.platform === active.platform}
                     onClick={() => setActivePlatform(link.platform)}
-                    className={`min-w-0 overflow-hidden rounded-md px-3 py-2.5 text-[9px] font-semibold tracking-[0.04em] whitespace-nowrap uppercase transition min-[400px]:text-[10px] min-[400px]:tracking-[0.1em] md:px-5 md:text-[11px] md:tracking-[0.2em] ${
+                    className={`min-w-0 overflow-hidden rounded-md px-2 py-2.5 text-[9px] font-semibold tracking-[0.04em] whitespace-nowrap uppercase transition min-[400px]:text-[10px] min-[400px]:tracking-[0.1em] md:px-5 md:text-[11px] md:tracking-[0.2em] ${
                       link.platform === active.platform
                         ? 'bg-[#7c3aed] text-white'
                         : 'border border-white/20 text-white/80 hover:bg-white/10'
@@ -303,7 +303,8 @@ function Listen({ artist }: Props) {
                 width="100%"
                 height={active.embedHeight ?? 352}
                 loading="lazy"
-                allow="encrypted-media; clipboard-write; fullscreen"
+                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
                 className="block"
               />
             </div>
