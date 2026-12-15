@@ -222,6 +222,18 @@ export const meeaArtist: Artist = {
         },
       ],
     },
+    liveHighlight: {
+      eyebrow: 'Live',
+      title: 'Première partie — Concert Joe Dwèt Filé',
+      date: '12 décembre 2026',
+      venue: 'Vélodrome de Baie-Mahault, Guadeloupe',
+      flyer: {
+        src: '/meea/joe-dwet-file-2026.jpg',
+        alt: 'Affiche du concert de Joe Dwèt Filé au Vélodrome de Baie-Mahault, première partie MEEA',
+      },
+      videoSrc: '/meea/joe-dwet-file-live-2026.mp4',
+      videoPoster: '/meea/joe-dwet-file-live-2026.jpg',
+    },
     listenTitle: 'Écouter MEEA.',
     contactImage: {
       src: '/meea/attitude-horse.jpg',
