@@ -717,6 +717,8 @@ function Lightbox({ artist, index, onClose, onChange }: { artist: Artist; index:
 
 function Gallery({ artist }: Props) {
   const [open, setOpen] = useState<number | null>(null);
+  // l’accueil n’affiche (et ne fait défiler dans la visionneuse) que les photos non réservées à la galerie
+  const homeArtist = { ...artist, gallery: artist.gallery.filter((image) => !image.galleryOnly) };
 
   return (
     <section id="gallery" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
@@ -725,7 +727,7 @@ function Gallery({ artist }: Props) {
           <Eyebrow>Galerie</Eyebrow>
           <Title>Univers visuel</Title>
         </div>
-        <GalleryGrid artist={artist} limit={6} mobileLimit={4} onOpen={setOpen} />
+        <GalleryGrid artist={homeArtist} limit={6} mobileLimit={4} onOpen={setOpen} />
         <div className="mt-8 flex justify-center">
           <Link
             href="/gallery"
@@ -735,7 +737,7 @@ function Gallery({ artist }: Props) {
           </Link>
         </div>
       </div>
-      <Lightbox artist={artist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+      <Lightbox artist={homeArtist} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
     </section>
   );
 }

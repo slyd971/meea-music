@@ -63,9 +63,20 @@ export const meeaArtist: Artist = {
       caption: 'Open Stage Go',
     },
     {
+      src: '/meea/velodrome-backstage.jpg',
+      alt: 'MEEA en tenue baroque noire et or, pass artiste autour du cou, au Vélodrome de Baie-Mahault',
+      caption: 'Backstage Vélodrome',
+      galleryOnly: true,
+    },
+    {
       src: '/meea/black-2.jpg',
       alt: 'MEEA en pied, robe noire longue',
       caption: 'Noir',
+    },
+    {
+      src: '/meea/attitude-horse.jpg',
+      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
+      caption: 'Attitude',
     },
     {
       src: '/meea/openstage-2.jpg',
@@ -73,14 +84,15 @@ export const meeaArtist: Artist = {
       caption: 'Live',
     },
     {
+      src: '/meea/velodrome-scene.jpg',
+      alt: 'MEEA chante au micro sous les lumières magenta, première partie de Joe Dwèt Filé',
+      caption: 'Live Vélodrome',
+      galleryOnly: true,
+    },
+    {
       src: '/meea/cover-attitude.jpg',
       alt: 'MEEA en noir et blanc, mains dans les cheveux',
       caption: 'Cover Attitude',
-    },
-    {
-      src: '/meea/attitude-horse.jpg',
-      alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
-      caption: 'Attitude',
     },
   ],
   socials: [

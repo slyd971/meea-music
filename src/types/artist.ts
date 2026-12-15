@@ -7,6 +7,8 @@ export type ArtistMediaAsset = {
 
 export type ArtistGalleryImage = ArtistMediaAsset & {
   caption: string;
+  /** Affichée uniquement dans la page galerie, pas dans l’aperçu de l’accueil. */
+  galleryOnly?: boolean;
 };
 
 export type ArtistSocialLink = {
