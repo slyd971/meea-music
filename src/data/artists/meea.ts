@@ -244,6 +244,8 @@ export const meeaArtist: Artist = {
       },
       videoSrc: '/meea/joe-dwet-file-live-2026.mp4',
       videoPoster: '/meea/joe-dwet-file-live-2026.jpg',
+      flyerRatio: 1350 / 1080,
+      videoRatio: 952 / 720,
     },
     listenTitle: 'Écouter MEEA.',
     contactImage: {
@@ -251,7 +253,6 @@ export const meeaArtist: Artist = {
       alt: 'MEEA et un cheval blanc sur la plage, shooting Attitude',
       position: 'center 40%',
     },
-    bookingPhone: '+590 690 16 34 35',
   },
   bookingEmail: 'booking.meea@gmail.com',
   managementContact: null,

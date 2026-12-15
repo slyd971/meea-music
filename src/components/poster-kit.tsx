@@ -483,46 +483,83 @@ function References({ artist }: Props) {
 
 function LiveHighlight({ artist }: Props) {
   const live = artist.poster.liveHighlight;
+  const [slide, setSlide] = useState(0);
   if (!live) return null;
+
+  // Hauteur / largeur de chaque média : la place est réservée par un padding en %
+  // (et non par aspect-ratio / étirement de grille) pour un rendu identique sur tous les navigateurs.
+  const flyerRatio = live.flyerRatio ?? 1.25;
+  const videoRatio = live.videoRatio ?? 1.3222;
+  const columns = `minmax(0, ${(1 / flyerRatio).toFixed(4)}fr) minmax(0, ${(1 / videoRatio).toFixed(4)}fr)`;
+  const frame = (ratio: number): React.CSSProperties => ({
+    position: 'relative',
+    width: '100%',
+    height: 0,
+    paddingBottom: `${(ratio * 100).toFixed(3)}%`,
+  });
+  const fill: React.CSSProperties = { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' };
 
   return (
     <section id="live" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>{live.eyebrow}</Eyebrow>
         <Title>{live.title}</Title>
-        <p className="mt-4 text-sm font-semibold tracking-[0.18em] text-white/70 uppercase md:text-base">
+        <p className="mt-4 text-xs font-semibold tracking-[0.2em] text-white/70 uppercase md:text-sm">
           {live.date}
           {live.venue ? ` · ${live.venue}` : ''}
         </p>
-        <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] items-stretch gap-3 md:mt-10 md:gap-6 lg:mx-auto lg:max-w-5xl">
-          <div
-            className="relative overflow-hidden rounded-sm border border-white/10 bg-[#f3ede6]"
-            style={{ aspectRatio: '3 / 4' }}
-          >
-            {/* img simple (pas l’optimiseur Next/WebP) pour compatibilité iPhone/Safari */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={live.flyer.src}
-              alt={live.flyer.alt}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-contain"
+
+        <div
+          onScroll={(event) => {
+            const el = event.currentTarget;
+            setSlide(el.scrollLeft > (el.scrollWidth - el.clientWidth) / 2 ? 1 : 0);
+          }}
+          style={{ '--live-cols': columns } as React.CSSProperties}
+          className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:mx-auto md:mt-10 md:grid md:max-w-3xl md:grid-cols-[var(--live-cols)] md:gap-6 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <figure className="m-0 w-[80%] shrink-0 snap-center md:w-auto">
+            <div style={frame(videoRatio)} className="border border-white/10 bg-black">
+              <video
+                style={{ ...fill, objectFit: 'cover', display: 'block' }}
+                poster={live.videoPoster}
+                src={live.videoSrc}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={`${live.title} — ${live.date}`}
+              />
+            </div>
+            <figcaption className="mt-3 text-[10px] font-semibold tracking-[0.26em] text-white/55 uppercase">
+              Extrait du live
+            </figcaption>
+          </figure>
+
+          <figure className="m-0 w-[80%] shrink-0 snap-center md:order-first md:w-auto">
+            <div style={frame(flyerRatio)} className="border border-white/10 bg-[#f3ede6]">
+              {/* img simple, sans optimiseur ni chargement différé : plus fiable sur Safari iPhone */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={live.flyer.src}
+                alt={live.flyer.alt}
+                width={1080}
+                height={1350}
+                decoding="async"
+                style={{ ...fill, objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+            <figcaption className="mt-3 text-[10px] font-semibold tracking-[0.26em] text-white/55 uppercase">
+              L’affiche
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="mt-4 flex justify-center gap-2 md:hidden" aria-hidden="true">
+          {[0, 1].map((index) => (
+            <span
+              key={index}
+              className={`h-1.5 rounded-full transition-all ${index === slide ? 'w-6 bg-[#7c3aed]' : 'w-1.5 bg-white/30'}`}
             />
-          </div>
-          <div
-            className="relative overflow-hidden rounded-sm border border-white/10 bg-black"
-            style={{ aspectRatio: '3 / 4' }}
-          >
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              poster={live.videoPoster}
-              controls
-              playsInline
-              preload="auto"
-              aria-label={`${live.title} — ${live.date}`}
-            >
-              <source src={live.videoSrc} type="video/mp4" />
-            </video>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -712,15 +749,8 @@ function Gallery({ artist }: Props) {
 function Contact({ artist }: Props) {
   const cards = [
     { label: 'Email', value: artist.bookingEmail, href: `mailto:${artist.bookingEmail}` },
-    artist.poster.bookingPhone
-      ? {
-          label: 'WhatsApp',
-          value: 'Écrire sur WhatsApp',
-          href: `https://wa.me/${artist.poster.bookingPhone.replace(/\D/g, '')}`,
-        }
-      : null,
     ...artist.socials.slice(0, 1).map((social) => ({ label: social.platform, value: social.handle, href: social.url })),
-  ].filter((card): card is { label: string; value: string; href: string } => card !== null);
+  ];
 
   return (
     <section id="contact" className="scroll-mt-20 border-t border-white/10 px-4 py-14 md:px-6 md:py-24">

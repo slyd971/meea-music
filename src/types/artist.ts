@@ -99,6 +99,10 @@ export type ArtistLiveHighlight = {
   flyer: ArtistMediaAsset;
   videoSrc: string;
   videoPoster: string;
+  /** Hauteur / largeur du flyer (ex. 1350/1080), pour réserver la place avant chargement. */
+  flyerRatio?: number;
+  /** Hauteur / largeur de la vidéo (ex. 952/720). */
+  videoRatio?: number;
 };
 
 export type ArtistPosterConfig = {
@@ -116,7 +120,6 @@ export type ArtistPosterConfig = {
   aboutImage: ArtistMediaAsset & { position?: string };
   listenTitle: string;
   contactImage?: ArtistMediaAsset & { position?: string };
-  bookingPhone?: string;
 };
 
 export type Artist = ArtistDomainConfig & {
