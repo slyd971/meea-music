@@ -102,7 +102,7 @@ export const meeaArtist: Artist = {
     {
       platform: 'Apple Music',
       handle: 'MEEA',
-      url: 'https://music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+      url: 'https://music.apple.com/fr/artist/meea/1859870549',
     },
     {
       platform: 'SoundCloud',
@@ -120,9 +120,9 @@ export const meeaArtist: Artist = {
     {
       platform: 'Apple Music',
       label: 'MEEA sur Apple Music',
-      url: 'https://music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
-      embedUrl: 'https://embed.music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
-      embedHeight: 175,
+      url: 'https://music.apple.com/fr/artist/meea/1859870549',
+      embedUrl: 'https://embed.music.apple.com/fr/artist/meea/1859870549',
+      embedHeight: 450,
     },
     {
       platform: 'SoundCloud',
