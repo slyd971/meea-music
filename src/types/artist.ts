@@ -89,8 +89,19 @@ export type ArtistReferences = {
   groups: ArtistReferenceGroup[];
 };
 
+export type ArtistLiveHighlight = {
+  eyebrow: string;
+  title: string;
+  date: string;
+  venue?: string;
+  flyer: ArtistMediaAsset;
+  videoSrc: string;
+  videoPoster: string;
+};
+
 export type ArtistPosterConfig = {
   references?: ArtistReferences;
+  liveHighlight?: ArtistLiveHighlight;
   /** Sous-titre du hero, sous le nom de scène. */
   accent: string;
   /** Fond clair uni du hero (hex). */
