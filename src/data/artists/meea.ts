@@ -126,8 +126,14 @@ export const meeaArtist: Artist = {
       platform: 'Apple Music',
       label: 'MEEA sur Apple Music',
       url: 'https://music.apple.com/fr/artist/meea/1859870549',
-      embedUrl: 'https://embed.music.apple.com/fr/artist/meea/1859870549',
-      embedHeight: 450,
+      embedUrl: 'https://embed.music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+      embedUrls: [
+        'https://embed.music.apple.com/fr/album/s%C3%A9-vikini-feat-lucky-lukee/6810959685?i=6810959686',
+        'https://embed.music.apple.com/fr/album/attitude-single/1859916100?i=1859916101',
+        'https://embed.music.apple.com/fr/album/cram%C3%A9-single/1895523832?i=6763848399',
+        'https://embed.music.apple.com/fr/album/freestyle-meea-wyfl-riddim-remix-single/6764816083?i=6764816084',
+      ],
+      embedHeight: 175,
     },
     {
       platform: 'SoundCloud',
