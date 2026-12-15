@@ -488,25 +488,33 @@ function LiveHighlight({ artist }: Props) {
           {live.venue ? ` · ${live.venue}` : ''}
         </p>
         <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] items-stretch gap-3 md:mt-10 md:gap-6 lg:mx-auto lg:max-w-5xl">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10">
-            <Image
+          <div
+            className="relative overflow-hidden rounded-sm border border-white/10"
+            style={{ aspectRatio: '3 / 4' }}
+          >
+            {/* img simple (pas l’optimiseur Next/WebP) pour compatibilité iPhone/Safari */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={live.flyer.src}
               alt={live.flyer.alt}
-              fill
-              sizes="(min-width: 1024px) 420px, 42vw"
-              className="object-cover object-top"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </div>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-black">
+          <div
+            className="relative overflow-hidden rounded-sm border border-white/10 bg-black"
+            style={{ aspectRatio: '3 / 4' }}
+          >
             <video
               className="absolute inset-0 h-full w-full object-cover"
-              src={live.videoSrc}
               poster={live.videoPoster}
               controls
               playsInline
-              preload="metadata"
+              preload="auto"
               aria-label={`${live.title} — ${live.date}`}
-            />
+            >
+              <source src={live.videoSrc} type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
