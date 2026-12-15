@@ -529,9 +529,6 @@ function LiveHighlight({ artist }: Props) {
                 aria-label={`${live.title} — ${live.date}`}
               />
             </div>
-            <figcaption className="mt-3 text-[10px] font-semibold tracking-[0.26em] text-white/55 uppercase">
-              Extrait du live
-            </figcaption>
           </figure>
 
           <figure className="m-0 w-[80%] shrink-0 snap-center md:order-first md:w-auto">
@@ -547,9 +544,6 @@ function LiveHighlight({ artist }: Props) {
                 style={{ ...fill, objectFit: 'cover', display: 'block' }}
               />
             </div>
-            <figcaption className="mt-3 text-[10px] font-semibold tracking-[0.26em] text-white/55 uppercase">
-              L’affiche
-            </figcaption>
           </figure>
         </div>
 
