@@ -295,18 +295,24 @@ function Listen({ artist }: Props) {
                 ))}
               </div>
             )}
-            <div className="overflow-hidden rounded-sm border border-white/10 bg-black/40">
-              <iframe
-                key={active.platform}
-                title={active.label}
-                src={active.embedUrl}
-                width="100%"
-                height={active.embedHeight ?? 352}
-                loading="lazy"
-                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-                className="block"
-              />
+            <div className="space-y-3">
+              {(active.embedUrls ?? [active.embedUrl]).map((embedUrl) => (
+                <div
+                  key={embedUrl}
+                  className="overflow-hidden rounded-sm border border-white/10 bg-black/40"
+                >
+                  <iframe
+                    title={active.label}
+                    src={embedUrl}
+                    width="100%"
+                    height={active.embedHeight ?? 352}
+                    loading="lazy"
+                    allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                    sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                    className="block"
+                  />
+                </div>
+              ))}
             </div>
             {otherLinks.length > 0 && (
               <p className="mt-3 text-xs text-white/55">
