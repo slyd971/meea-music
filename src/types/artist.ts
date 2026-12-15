@@ -20,6 +20,8 @@ export type ArtistStreamingLink = {
   url: string;
   label: string;
   embedUrl?: string;
+  /** Plusieurs lecteurs intégrés empilés (ex. Apple Music : un embed par titre). */
+  embedUrls?: string[];
   /** Hauteur du lecteur intégré, en px (352 par défaut). */
   embedHeight?: number;
 };
