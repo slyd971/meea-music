@@ -23,6 +23,11 @@ export const meeaArtist: Artist = {
   },
   gallery: [
     {
+      src: '/meea/live-velodrome.jpg',
+      alt: 'MEEA au micro sur scène, lumières violettes, première partie de Joe Dwèt Filé',
+      caption: 'Live Vélodrome',
+    },
+    {
       src: '/meea/black-1.jpg',
       alt: 'MEEA accroupie en robe noire sur fond blanc',
       caption: 'Studio',
