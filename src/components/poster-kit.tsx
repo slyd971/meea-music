@@ -496,7 +496,7 @@ function LiveHighlight({ artist }: Props) {
         </p>
         <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] items-stretch gap-3 md:mt-10 md:gap-6 lg:mx-auto lg:max-w-5xl">
           <div
-            className="relative overflow-hidden rounded-sm border border-white/10"
+            className="relative overflow-hidden rounded-sm border border-white/10 bg-[#f3ede6]"
             style={{ aspectRatio: '3 / 4' }}
           >
             {/* img simple (pas l’optimiseur Next/WebP) pour compatibilité iPhone/Safari */}
@@ -505,7 +505,7 @@ function LiveHighlight({ artist }: Props) {
               src={live.flyer.src}
               alt={live.flyer.alt}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-contain"
             />
           </div>
           <div
